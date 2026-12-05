@@ -1,0 +1,11 @@
+# Python / editor files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.venv/
+venv/
+env/
+
+# Output of predict.py
+predictions.csv

@@ -16,6 +16,7 @@ The project covers the full workflow: exploratory analysis, **leakage-free imput
 | `Acute_Pancreatitis_Survival_Assignment_Student.xlsx` | Dataset (patient data, assignment notes and data dictionary sheets). |
 | `REPORT.docx` | Written project report explaining decisions, results and conclusions. |
 | `requirements.txt` | Python dependencies. |
+| [`model_comparison/`](model_comparison/) | **Part 2:** five tuned classifiers (KNN, SVM, Random Forest, Gradient Boosting, MLP) compared with cross-validation, saved as runnable pipelines. See its [README](model_comparison/README.md). |
 
 ---
 

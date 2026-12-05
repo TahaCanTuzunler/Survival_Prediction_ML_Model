@@ -1,0 +1,106 @@
+{
+    "target": "SURVIVE: 1 = died, 0 = alive",
+    "feature_columns": [
+        "SEX",
+        "AGE_YEARS",
+        "HEIGHT_CM",
+        "WEIGHT_KG",
+        "BMI_RECORDED",
+        "BMI_GROUP",
+        "SMOKING",
+        "ALCOHOL_USE",
+        "DIABETES",
+        "HYPERTENSION",
+        "ETIOLOGY",
+        "WBC",
+        "HEMATOCRIT",
+        "CRP_MG_DL",
+        "BUN_MG_DL",
+        "CREATININE_MG_DL"
+    ],
+    "categorical_columns": [
+        "SEX",
+        "ETIOLOGY"
+    ],
+    "selection": {
+        "metric": "Combined Score = 0.4*Recall + 0.3*F1 + 0.2*ROC-AUC + 0.1*Precision",
+        "chosen_by": "5-fold cross-validation on the training set",
+        "best_model": "SVM",
+        "best_model_file": "svm_pipeline.joblib"
+    },
+    "models": {
+        "KNN": {
+            "file": "knn_pipeline.joblib",
+            "slug": "knn",
+            "cv_combined_score": 0.2435,
+            "best_params": {
+                "metric": "manhattan",
+                "n_neighbors": 1,
+                "weights": "uniform"
+            },
+            "sample_weight": "none"
+        },
+        "SVM": {
+            "file": "svm_pipeline.joblib",
+            "slug": "svm",
+            "cv_combined_score": 0.5596,
+            "best_params": {
+                "C": 0.1,
+                "class_weight": "balanced",
+                "gamma": "scale",
+                "kernel": "rbf"
+            },
+            "sample_weight": "none"
+        },
+        "Random Forest": {
+            "file": "random_forest_pipeline.joblib",
+            "slug": "random_forest",
+            "cv_combined_score": 0.4968,
+            "best_params": {
+                "class_weight": "balanced",
+                "max_depth": 5,
+                "max_features": "sqrt",
+                "min_samples_leaf": 3,
+                "min_samples_split": 2,
+                "n_estimators": 300
+            },
+            "sample_weight": "none"
+        },
+        "Gradient Boosting": {
+            "file": "gradient_boosting_pipeline.joblib",
+            "slug": "gradient_boosting",
+            "cv_combined_score": 0.5027,
+            "best_params": {
+                "learning_rate": 0.01,
+                "max_depth": 2,
+                "min_samples_leaf": 1,
+                "n_estimators": 100,
+                "subsample": 0.8
+            },
+            "sample_weight": "balanced"
+        },
+        "MLP": {
+            "file": "mlp_pipeline.joblib",
+            "slug": "mlp",
+            "cv_combined_score": 0.274,
+            "best_params": {
+                "activation": "tanh",
+                "alpha": 0.01,
+                "hidden_layer_sizes": [
+                    50
+                ],
+                "learning_rate_init": 0.01
+            },
+            "sample_weight": "none"
+        }
+    },
+    "versions": {
+        "python": "3.13.18",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "pandas": "3.0.5",
+        "joblib": "1.6.0",
+        "matplotlib": "3.11.2"
+    }
+}
